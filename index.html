@@ -142,12 +142,13 @@ body{
 
 
 /* Calm blinking overview eye */
+.nav-icon-eye{animation:eyeBlink 4.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 .nav-icon-eye .eye-outline,.nav-icon-eye .eye-iris{stroke:#a77b4f;transition:stroke .2s ease}
-.nav-icon-eye .eye-lid{stroke:#a77b4f;stroke-width:2.2;stroke-linecap:round;fill:none;transform-origin:12px 12px;animation:eyeBlink 4.2s ease-in-out infinite}
+.nav-icon-eye .eye-lid{display:none}
 .nav-icon-eye .eye-iris{fill:#a77b4f;fill-opacity:.16}
 .nav-icon-eye .eye-outline{fill:none}
-@keyframes eyeBlink{0%,43%,49%,100%{transform:scaleY(0);opacity:0}46%{transform:scaleY(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.nav-icon-eye .eye-lid{animation:none;opacity:0}}
+@keyframes eyeBlink{0%,43%,51%,100%{transform:scaleY(1)}46%,48%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.nav-icon-eye{animation:none}}
 
 @media(max-width:560px){.nav{gap:7px}.nav button{padding:10px 13px;gap:7px}.nav-icon{width:16px;height:16px;flex-basis:16px}}
 
