@@ -346,6 +346,7 @@ function renderDifficultyGrid(){
  host.innerHTML=html;
 }
 
+function escapeHTML(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;').replaceAll("'",'&#39;')}
 function reportCard(label,value,note=''){return '<div class="report-stat"><span>'+label+'</span><strong>'+value+'</strong><span>'+note+'</span></div>'}
 function dateInMonth(arr,month){return arr.filter(x=>String(x.date||'').startsWith(month))}
 function monthLabel(value){return new Date(value+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})}
@@ -378,7 +379,7 @@ list('winsList',[...data.health.map(x=>({date:x.date,t:'Body check-in',d:x.weigh
 list('bodySummary',data.health,x=>item(x.date,x.weight?x.weight+' kg':(x.digestion||'Body check-in'),`Energy ${x.energy||'—'}/10 · Water ${x.water||'—'} L`,'health'));
 list('smokeHistory',data.smoking,x=>item(x.date,x.smokeFeeling||'Daily reflection',`Difficulty ${x.craving||'—'}/10 · ${x.smoked==='no'?'No smoking':x.smoked==='slip'?'Slip logged':'Smoking logged'}`,'smoking'));
 list('mindHistory',data.mind,x=>item(x.date,`Happiness ${x.mood||'—'}/10`,x.happyWhy||x.gratitude||'Reflection saved','mind'));
-list('journalHistory',data.journal||[],x=>item(x.date,'Journal entry',x.text,'journal'));if($('journalCount'))$('journalCount').textContent=(data.journal||[]).length+' ENTRIES';if($('journalDate')&&!$('journalDate').value)$('journalDate').value=today();
+list('journalHistory',data.journal||[],x=>item(x.date,'Journal entry',escapeHTML(x.text),'journal'));if($('journalCount'))$('journalCount').textContent=(data.journal||[]).length+' ENTRIES';if($('journalDate')&&!$('journalDate').value)$('journalDate').value=today();
 $('smokeDays').textContent=s===null?'—':s;$('quitDisplay').textContent=dateFmt(data.quitDate);$('quitHours').textContent=s===null?'—':(s*24)+' h';$('smokeLogs').textContent=data.smoking.length;$('cravingCount').textContent=data.smoking.filter(x=>Number(x.craving)>=7).length;$('smokeRing').style.background=`conic-gradient(var(--violet) ${Math.min(360,(s||0)/90*360)}deg,#293044 0deg)`;$('quitDate').value=data.quitDate||'';$('reasons').value=data.reasons||'';
 let days=entriesCount(),ae=avg(data.health,'energy'),am=avg(data.mind,'mood'),aw=avg(data.health,'water');$('statDays').textContent=days;$('statEnergy').textContent=ae?ae.toFixed(1):'—';$('statMood').textContent=am?am.toFixed(1):'—';$('statWater').textContent=aw?aw.toFixed(1)+' L':'—';let bars=[['Energy',ae],['Happiness',am],['Water',aw?Math.min(10,aw/3*10):null]];$('statsBars').innerHTML=bars.map(([n,v])=>`<div style="margin:15px 0"><div class="progress-meta"><span>${n.toUpperCase()}</span><span>${v?v.toFixed(1)+'/10':'—'}</span></div><div class="track"><div class="fill" style="width:${v?Math.min(100,v/10*100):0}%"></div></div></div>`).join('');
 if($('dailyStreak')){const ds=dailyStreakStats();$('dailyStreak').textContent=ds.current+' days';$('longestStreak').textContent=ds.longest+' days'}
@@ -387,9 +388,9 @@ setupReportMonths();renderReports();renderResults();
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section[id]').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='results')renderResults();window.scrollTo({top:0,behavior:'smooth'})}));
 function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 function exportData(){download('three-year-reset-backup.json',JSON.stringify(data,null,2),'application/json')}
-function exportCSV(){let rows=[['type','date','weight_kg','water_l','energy','digestion','activity_min','sleep_h','smoke_feeling','craving_1_10','trigger','smoked','mood_1_10','happy_why','hard_why','gratitude']];for(let x of data.health)rows.push(['health',x.date,x.weight,x.water,x.energy,x.digestion,x.activity,x.sleep,'','','','','','','','']);for(let x of data.smoking)rows.push(['smoking',x.date,'','','','','','',x.smokeFeeling,x.craving,x.trigger,x.smoked,'','','','']);for(let x of data.mind)rows.push(['mind',x.date,'','','','','','','','','','',x.mood,x.happyWhy,x.hardWhy,x.gratitude]);download('three-year-reset-checkins.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.health||!x.smoking||!x.mind)throw Error();data=x;persist();toast('Backup imported.')}catch{toast('That backup file could not be read.')}};r.readAsText(f)}
-function resetData(){if(confirm('Permanently erase all THREE check-ins and settings stored in this browser? Export a backup first if you may want them later.')){data={health:[],smoking:[],mind:[],quitDate:'',reasons:''};persist()}}
+function exportCSV(){let rows=[['type','date','weight_kg','water_l','energy','digestion','activity_min','sleep_h','smoke_feeling','craving_1_10','trigger','smoked','mood_1_10','happy_why','hard_why','gratitude','journal']];for(let x of data.health)rows.push(['health',x.date,x.weight,x.water,x.energy,x.digestion,x.activity,x.sleep,'','','','','','','','','']);for(let x of data.smoking)rows.push(['smoking',x.date,'','','','','','',x.smokeFeeling,x.craving,x.trigger,x.smoked,'','','','','']);for(let x of data.mind)rows.push(['mind',x.date,'','','','','','','','','','',x.mood,x.happyWhy,x.hardWhy,x.gratitude,'']);for(let x of data.journal||[])rows.push(['journal',x.date,'','','','','','','','','','','','','','',x.text]);download('three-year-reset-checkins.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\\n'),'text/csv')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.health||!x.smoking||!x.mind)throw Error();x.journal=Array.isArray(x.journal)?x.journal:[];data=x;persist();toast('Backup imported.')}catch{toast('That backup file could not be read.')}};r.readAsText(f)}
+function resetData(){if(confirm('Permanently erase all THREE check-ins and settings stored in this browser? Export a backup first if you may want them later.')){data={health:[],smoking:[],mind:[],journal:[],quitDate:'',reasons:''};persist()}}
 $('energy').addEventListener('input',e=>{$('energyVal').textContent=e.target.value;$('energyVal2').textContent=e.target.value});$('mood').addEventListener('input',e=>{$('moodVal').textContent=e.target.value;$('moodVal2').textContent=e.target.value});$('craving').addEventListener('input',e=>$('cravingVal').textContent=e.target.value+'/10');
 
 let cloudClient=null,currentUser=null;
@@ -448,7 +449,7 @@ async function loadCloudData(){
  if(row&&row.payload){
    // Keep a recovery copy before adopting the cloud copy on this browser.
    const localCopy=localStorage.getItem(KEY);if(localCopy)localStorage.setItem(KEY+'_precloud_backup',localCopy);
-   data=row.payload;localStorage.setItem(KEY,JSON.stringify(data));
+   data=row.payload;data.journal=Array.isArray(data.journal)?data.journal:[];localStorage.setItem(KEY,JSON.stringify(data));
  } else {
    // First sign-in: migrate any existing browser-only entries to the new account.
    const {error:saveError}=await cloudClient.from('three_user_data').upsert({user_id:currentUser.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
