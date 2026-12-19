@@ -172,6 +172,34 @@ body{
 .achievement strong{display:block;font-size:12px}.achievement small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .results-lock{text-align:center;padding:36px 15px}.results-lock .lock-icon{font-size:34px;margin-bottom:12px}.results-lock h3{font:650 25px -apple-system,BlinkMacSystemFont,sans-serif;margin:8px 0}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 @media(max-width:560px){.results-grid{grid-template-columns:1fr}.report-stat{min-height:88px}}
+
+/* THREE Transformation Gallery */
+.gallery-intro{max-width:760px;color:#aab4ac;font-size:13px;line-height:1.7;margin:0 0 18px}
+.gallery-upload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gallery-upload-card{background:#101511;border:1px solid #303832;border-radius:16px;padding:15px}
+.gallery-upload-card strong{display:block;font-size:13px;margin-bottom:8px}
+.gallery-upload-card input{width:100%;font-size:11px;color:#aeb8b0}
+.gallery-session{background:linear-gradient(145deg,#191e1aee,#111512f2);border:1px solid #303832;border-radius:20px;padding:18px;margin-top:14px}
+.gallery-session-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.gallery-session-head h3{margin:0;font:650 17px -apple-system,BlinkMacSystemFont,sans-serif}
+.gallery-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gallery-photo{min-width:0;background:#0e120f;border:1px solid #303832;border-radius:15px;overflow:hidden}
+.gallery-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#171c18}
+.gallery-photo-empty{aspect-ratio:4/5;display:grid;place-items:center;padding:12px;text-align:center;color:#7f8a81;font-size:12px}
+.gallery-photo-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px}
+.gallery-photo-foot strong{font-size:11px}
+.gallery-delete{background:transparent;border:1px solid #67434a;color:#ff9aa5;border-radius:999px;padding:5px 8px;font-size:9px}
+.gallery-compare-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.gallery-compare-result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.gallery-compare-date{font:11px -apple-system,BlinkMacSystemFont,sans-serif;color:#b9c5ba;margin:0 0 8px}
+.gallery-compare-result .gallery-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.gallery-compare-result .gallery-photo{border-radius:10px}
+.gallery-compare-result .gallery-photo-foot{padding:7px}
+.gallery-compare-result .gallery-photo-foot strong{font-size:9px}
+.gallery-compare-result .gallery-photo img,.gallery-compare-result .gallery-photo-empty{aspect-ratio:3/4}
+.gallery-compare-result .gallery-delete{display:none}
+@media(max-width:700px){.gallery-upload-grid{grid-template-columns:1fr}.gallery-photos{gap:8px}.gallery-photo-foot{padding:8px;align-items:flex-start;flex-direction:column}.gallery-compare-controls{grid-template-columns:1fr 1fr}.gallery-compare-controls button{grid-column:1/-1}.gallery-compare-result{grid-template-columns:1fr}.gallery-compare-result .gallery-photos{gap:8px}}
+
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><div class="mark">3/</div> THREE <span style="color:#64748b;font-weight:400">— THE LONG GAME</span></div><div class="topright"><span id="cloudStatus"><i class="live"></i>LOCAL MODE</span><button class="ghost" style="padding:7px 10px" onclick="openAccount()">ACCOUNT</button><span id="todayTop"></span></div></header>
@@ -255,6 +283,30 @@ body{
 <div class="panel" style="margin-top:15px"><div class="panel-title"><div><h3>Milestones</h3><div class="hint">Small steps deserve to be noticed.</div></div><span>ACHIEVEMENTS</span></div><div class="grid" id="achievements"></div></div>
 </section>
 <section id="results" class="hidden"><div class="section-head"><div><h2>2029 — The Results</h2><p>Three years of showing up. One moment to look back.</p></div><div class="date-chip">THE FINAL CHAPTER</div></div><div class="panel" id="resultsContent"></div></section>
+
+<div id="transformationGallery" style="margin-top:30px">
+ <div class="section-head"><div><h2>The Transformation Gallery</h2><p>Three angles. One journey. A new chapter every month.</p></div><div class="date-chip">MONTHLY PHOTO JOURNAL</div></div>
+ <p class="gallery-intro">Create a monthly photo set with a dressed full-body photo, a body photo and a face portrait. Photos are stored in your private cloud space and are only loaded after you sign in. Choose a consistent place, lighting and distance to make changes easier to notice over time.</p>
+ <div class="panel" id="galleryUploadControls">
+  <div class="panel-title"><h3>Add a monthly photo set</h3><span>PRIVATE UPLOAD</span></div>
+  <div class="formgrid" style="margin-bottom:14px"><div class="field"><label for="galleryDate">Photo date</label><input id="galleryDate" type="date"></div><div class="field"><label>Storage note</label><div class="hint">Photos are resized to JPEG before upload. Maximum 8 MB per image after processing.</div></div></div>
+  <div class="gallery-upload-grid">
+   <div class="gallery-upload-card"><strong>01 · Dressed</strong><div class="hint" style="margin-bottom:9px">Full-body photo, wearing clothes.</div><input id="galleryDressed" type="file" accept="image/jpeg,image/png,image/webp"></div>
+   <div class="gallery-upload-card"><strong>02 · Body</strong><div class="hint" style="margin-bottom:9px">Body progress photo, without a shirt.</div><input id="galleryBody" type="file" accept="image/jpeg,image/png,image/webp"></div>
+   <div class="gallery-upload-card"><strong>03 · Face</strong><div class="hint" style="margin-bottom:9px">Portrait photo.</div><input id="galleryFace" type="file" accept="image/jpeg,image/png,image/webp"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="uploadGallerySet()">Save photo set ↗</button><span class="hint">You can add one, two or all three photos. Saving again for the same date replaces only the selected categories.</span></div>
+ </div>
+ <div class="panel" id="gallerySignIn" style="display:none;margin-top:14px"><div class="panel-title"><h3>Your private photo space</h3><span>ACCOUNT REQUIRED</span></div><p class="hint">Sign in to THREE to upload or view your transformation photos. They are not stored in public URLs.</p><div class="actions"><button class="primary" onclick="openAccount()">Sign in to your private cloud</button></div></div>
+ <div class="panel" style="margin-top:14px">
+  <div class="panel-title"><div><h3>Compare two moments</h3><div class="hint">Choose two dates to view the same three angles side by side.</div></div><span>THEN / NOW</span></div>
+  <div class="gallery-compare-controls"><div class="field"><label for="galleryCompareA">First date</label><select id="galleryCompareA"></select></div><div class="field"><label for="galleryCompareB">Second date</label><select id="galleryCompareB"></select></div><button class="ghost" onclick="renderGalleryComparison()">Compare dates</button></div>
+  <div id="galleryCompareResult" class="gallery-compare-result"><div class="empty" style="grid-column:1/-1">Add at least two photo dates to compare your progress.</div></div>
+ </div>
+ <div class="section-head" style="margin-top:28px"><div><h2>Your photo history</h2><p>All three photos grouped together by month.</p></div><div class="date-chip" id="galleryCount">0 PHOTO SETS</div></div>
+ <div id="galleryHistory"><div class="empty">Your monthly photo sets will appear here.</div></div>
+</div>
+
 <footer class="footer"><span>THREE / THE LONG GAME<br>01 JAN 2027 — 31 DEC 2029</span><span>SHOW UP · NOTICE · ADJUST<br>MADE FOR THE LONG GAME.</span></footer>
 </div>
 <div id="accountOverlay" style="display:none;position:fixed;inset:0;z-index:1000;background:#050810ed;backdrop-filter:blur(14px);padding:20px;overflow:auto">
@@ -288,8 +340,9 @@ body{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 const START='2027-01-01', END='2029-12-31', KEY='threeYearReset_v1';
-let data=JSON.parse(localStorage.getItem(KEY)||'{"health":[],"smoking":[],"mind":[],"journal":[],"quitDate":"","reasons":""}');
+let data=JSON.parse(localStorage.getItem(KEY)||'{"health":[],"smoking":[],"mind":[],"journal":[],"gallery":[],"quitDate":"","reasons":""}');
 data.journal=Array.isArray(data.journal)?data.journal:[];
+data.gallery=Array.isArray(data.gallery)?data.gallery:[];
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 async function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();if(cloudClient && currentUser){$('cloudStatus').innerHTML='<i class="live"></i>SAVING…';let {error}=await cloudClient.from('three_user_data').upsert({user_id:currentUser.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){$('cloudStatus').textContent='SYNC ERROR';toast('Saved locally; cloud sync failed. Check connection.');console.error(error)}else{$('cloudStatus').innerHTML='<i class="live"></i>CLOUD SYNCED';toast('Saved and synced to your cloud.')}}else{toast('Saved on this device. Sign in to enable cloud sync.')}}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
@@ -383,17 +436,103 @@ list('journalHistory',data.journal||[],x=>item(x.date,'Journal entry',escapeHTML
 $('smokeDays').textContent=s===null?'—':s;$('quitDisplay').textContent=dateFmt(data.quitDate);$('quitHours').textContent=s===null?'—':(s*24)+' h';$('smokeLogs').textContent=data.smoking.length;$('cravingCount').textContent=data.smoking.filter(x=>Number(x.craving)>=7).length;$('smokeRing').style.background=`conic-gradient(var(--violet) ${Math.min(360,(s||0)/90*360)}deg,#293044 0deg)`;$('quitDate').value=data.quitDate||'';$('reasons').value=data.reasons||'';
 let days=entriesCount(),ae=avg(data.health,'energy'),am=avg(data.mind,'mood'),aw=avg(data.health,'water');$('statDays').textContent=days;$('statEnergy').textContent=ae?ae.toFixed(1):'—';$('statMood').textContent=am?am.toFixed(1):'—';$('statWater').textContent=aw?aw.toFixed(1)+' L':'—';let bars=[['Energy',ae],['Happiness',am],['Water',aw?Math.min(10,aw/3*10):null]];$('statsBars').innerHTML=bars.map(([n,v])=>`<div style="margin:15px 0"><div class="progress-meta"><span>${n.toUpperCase()}</span><span>${v?v.toFixed(1)+'/10':'—'}</span></div><div class="track"><div class="fill" style="width:${v?Math.min(100,v/10*100):0}%"></div></div></div>`).join('');
 if($('dailyStreak')){const ds=dailyStreakStats();$('dailyStreak').textContent=ds.current+' days';$('longestStreak').textContent=ds.longest+' days'}
-setupReportMonths();renderReports();renderResults();
+setupReportMonths();renderReports();renderResults();renderGallery();
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section[id]').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='results')renderResults();window.scrollTo({top:0,behavior:'smooth'})}));
 function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 function exportData(){download('three-year-reset-backup.json',JSON.stringify(data,null,2),'application/json')}
 function exportCSV(){let rows=[['type','date','weight_kg','water_l','energy','digestion','activity_min','sleep_h','smoke_feeling','craving_1_10','trigger','smoked','mood_1_10','happy_why','hard_why','gratitude','journal']];for(let x of data.health)rows.push(['health',x.date,x.weight,x.water,x.energy,x.digestion,x.activity,x.sleep,'','','','','','','','','']);for(let x of data.smoking)rows.push(['smoking',x.date,'','','','','','',x.smokeFeeling,x.craving,x.trigger,x.smoked,'','','','','']);for(let x of data.mind)rows.push(['mind',x.date,'','','','','','','','','','',x.mood,x.happyWhy,x.hardWhy,x.gratitude,'']);for(let x of data.journal||[])rows.push(['journal',x.date,'','','','','','','','','','','','','','',x.text]);download('three-year-reset-checkins.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\\n'),'text/csv')}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.health||!x.smoking||!x.mind)throw Error();x.journal=Array.isArray(x.journal)?x.journal:[];data=x;persist();toast('Backup imported.')}catch{toast('That backup file could not be read.')}};r.readAsText(f)}
-function resetData(){if(confirm('Permanently erase all THREE check-ins and settings stored in this browser? Export a backup first if you may want them later.')){data={health:[],smoking:[],mind:[],journal:[],quitDate:'',reasons:''};persist()}}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.health||!x.smoking||!x.mind)throw Error();x.journal=Array.isArray(x.journal)?x.journal:[];x.gallery=Array.isArray(x.gallery)?x.gallery:[];data=x;persist();toast('Backup imported.')}catch{toast('That backup file could not be read.')}};r.readAsText(f)}
+async function resetData(){if(confirm('Permanently erase all THREE check-ins, journal entries, transformation photos and settings? Export a backup first if you may want them later.')){if(currentUser&&cloudClient&&Array.isArray(data.gallery)&&data.gallery.length){const paths=data.gallery.flatMap(x=>['dressed','body','face'].map(k=>x[k]).filter(Boolean)).filter(p=>p.startsWith(currentUser.id+'/'));if(paths.length)await cloudClient.storage.from(THREE_GALLERY_BUCKET).remove(paths)}data={health:[],smoking:[],mind:[],journal:[],gallery:[],quitDate:'',reasons:''};for(const url of galleryObjectUrls.values())URL.revokeObjectURL(url);galleryObjectUrls.clear();await persist()}}
 $('energy').addEventListener('input',e=>{$('energyVal').textContent=e.target.value;$('energyVal2').textContent=e.target.value});$('mood').addEventListener('input',e=>{$('moodVal').textContent=e.target.value;$('moodVal2').textContent=e.target.value});$('craving').addEventListener('input',e=>$('cravingVal').textContent=e.target.value+'/10');
 
+
+function galleryDateLabel(date){return new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric',day:'numeric'})}
+function galleryRecord(date){return (data.gallery||[]).find(x=>x.date===date)}
+function galleryPhotoCard(record,kind,compare=false){
+ const labels={dressed:'Dressed',body:'Body',face:'Face'},path=record[kind],url=path?galleryObjectUrls.get(path):null;
+ const image=url?'<img src="'+url+'" alt="'+labels[kind]+' photo from '+escapeHTML(record.date)+'" loading="lazy">':'<div class="gallery-photo-empty">'+(path?'Loading private photo…':'No photo added yet')+'</div>';
+ return '<div class="gallery-photo">'+image+'<div class="gallery-photo-foot"><strong>'+labels[kind]+'</strong>'+(path&&!compare?'<button class="gallery-delete" onclick="deleteGalleryPhoto(\''+record.date+'\',\''+kind+'\')">DELETE</button>':'')+'</div></div>';
+}
+async function renderGallery(){
+ const host=$('galleryHistory');if(!host)return;
+ $('galleryUploadControls').style.display=currentUser?'block':'none';
+ $('gallerySignIn').style.display=currentUser?'none':'block';
+ if(!currentUser||!cloudClient){host.innerHTML='<div class="empty">Sign in to view your private photo history.</div>';$('galleryCount').textContent='PRIVATE';$('galleryCompareResult').innerHTML='<div class="empty" style="grid-column:1/-1">Sign in and add photo sets to compare them here.</div>';return}
+ const records=(data.gallery||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ $('galleryCount').textContent=records.length+' PHOTO SET'+(records.length===1?'':'S');
+ const token=++galleryRenderToken;
+ host.innerHTML=records.length?records.map(r=>'<div class="gallery-session"><div class="gallery-session-head"><h3>'+escapeHTML(galleryDateLabel(r.date))+'</h3><span class="date-chip">'+escapeHTML(r.date)+'</span></div><div class="gallery-photos">'+['dressed','body','face'].map(k=>galleryPhotoCard(r,k)).join('')+'</div></div>').join(''):'<div class="empty">No photos yet. Your first monthly set will start your transformation history.</div>';
+ const paths=[...new Set(records.flatMap(r=>['dressed','body','face'].map(k=>r[k]).filter(Boolean)))];
+ for(const path of paths){
+  if(galleryObjectUrls.has(path))continue;
+  const {data:blob,error}=await cloudClient.storage.from(THREE_GALLERY_BUCKET).download(path);
+  if(token!==galleryRenderToken)return;
+  if(!error&&blob){galleryObjectUrls.set(path,URL.createObjectURL(blob))}
+ }
+ if(token!==galleryRenderToken)return;
+ host.innerHTML=records.length?records.map(r=>'<div class="gallery-session"><div class="gallery-session-head"><h3>'+escapeHTML(galleryDateLabel(r.date))+'</h3><span class="date-chip">'+escapeHTML(r.date)+'</span></div><div class="gallery-photos">'+['dressed','body','face'].map(k=>galleryPhotoCard(r,k)).join('')+'</div></div>').join(''):'<div class="empty">No photos yet. Your first monthly set will start your transformation history.</div>';
+ const dates=records.map(r=>r.date).sort();
+ for(const id of ['galleryCompareA','galleryCompareB']){
+  const sel=$(id),previous=sel.value;sel.innerHTML=dates.map(d=>'<option value="'+d+'">'+escapeHTML(galleryDateLabel(d))+'</option>').join('');
+  if(dates.includes(previous))sel.value=previous;else if(dates.length)sel.value=id==='galleryCompareA'?dates[0]:dates[dates.length-1];
+ }
+ renderGalleryComparison();
+}
+async function compressGalleryImage(file){
+ let source,bitmap=false;
+ try{source=await createImageBitmap(file);bitmap=true}catch(e){
+  source=await new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('This photo format could not be opened. Please choose a JPEG or PNG photo.'))};img.src=u});
+ }
+ const max=1800,scale=Math.min(1,max/Math.max(source.width,source.height)),canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
+ const ctx=canvas.getContext('2d');ctx.drawImage(source,0,0,canvas.width,canvas.height);if(bitmap)source.close?.();
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.84));
+ if(!blob)throw new Error('The photo could not be processed on this device.');
+ return blob;
+}
+async function uploadGallerySet(){
+ if(!currentUser||!cloudClient){openAccount();toast('Sign in before uploading private photos.');return}
+ const date=$('galleryDate').value||today(),chosen=[['dressed','galleryDressed'],['body','galleryBody'],['face','galleryFace']].map(([kind,id])=>({kind,file:$(id).files[0]})).filter(x=>x.file);
+ if(!chosen.length){toast('Choose at least one photo first.');return}
+ const button=document.querySelector('#galleryUploadControls .primary');button.disabled=true;button.textContent='Uploading…';
+ let record=galleryRecord(date)||{date},saved=0,errors=[];
+ try{
+  for(const item of chosen){
+   try{
+    const blob=await compressGalleryImage(item.file);
+    if(blob.size>8*1024*1024)throw new Error('This photo is still larger than 8 MB after resizing.');
+    const path=currentUser.id+'/'+date+'/'+item.kind+'.jpg';
+    const {error}=await cloudClient.storage.from(THREE_GALLERY_BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'3600',upsert:true});
+    if(error)throw error;
+    if(galleryObjectUrls.has(path)){URL.revokeObjectURL(galleryObjectUrls.get(path));galleryObjectUrls.delete(path)}
+    record[item.kind]=path;saved++;
+   }catch(e){errors.push(item.kind+': '+(e.message||'upload failed'))}
+  }
+  if(saved){data.gallery=(data.gallery||[]).filter(x=>x.date!==date);data.gallery.push(record);await persist();for(const id of ['galleryDressed','galleryBody','galleryFace'])$(id).value='';}
+  if(errors.length)toast(saved+' photo(s) saved. '+errors.join(' · '));else toast('Your photo set has been saved privately.');
+ }finally{button.disabled=false;button.textContent='Save photo set ↗'}
+}
+async function deleteGalleryPhoto(date,kind){
+ const record=galleryRecord(date);if(!record||!['dressed','body','face'].includes(kind)||!currentUser)return;
+ const path=record[kind];if(!path||!path.startsWith(currentUser.id+'/'))return;
+ if(!confirm('Delete only the '+kind+' photo from '+galleryDateLabel(date)+'?'))return;
+ const {error}=await cloudClient.storage.from(THREE_GALLERY_BUCKET).remove([path]);
+ if(error){toast('Could not delete that photo: '+error.message);return}
+ if(galleryObjectUrls.has(path)){URL.revokeObjectURL(galleryObjectUrls.get(path));galleryObjectUrls.delete(path)}
+ delete record[kind];data.gallery=data.gallery.filter(x=>x.date!==date||['dressed','body','face'].some(k=>x[k]));
+ await persist();toast('Photo deleted from your private gallery.');
+}
+function renderGalleryComparison(){
+ const host=$('galleryCompareResult');if(!host)return;
+ const a=$('galleryCompareA')?.value,b=$('galleryCompareB')?.value,ra=galleryRecord(a),rb=galleryRecord(b);
+ if(!ra||!rb){host.innerHTML='<div class="empty" style="grid-column:1/-1">Add at least two photo dates to compare your progress.</div>';return}
+ host.innerHTML=[ra,rb].map(r=>'<div><p class="gallery-compare-date">'+escapeHTML(galleryDateLabel(r.date))+'</p><div class="gallery-photos">'+['dressed','body','face'].map(k=>galleryPhotoCard(r,k,true)).join('')+'</div></div>').join('');
+}
+
 let cloudClient=null,currentUser=null;
+const THREE_GALLERY_BUCKET='three-transformation-private';
+const galleryObjectUrls=new Map();let galleryRenderToken=0;
 const CONFIG_KEY='threeSupabaseConfig_v1';
 const THREE_SUPABASE_URL='https://oigpfsiohjrvcochjoxr.supabase.co';
 const THREE_SUPABASE_KEY='sb_publishable_CDRz5m4qInlvBkjhVJ8Vkw_AB6qfYVC';
@@ -440,7 +579,8 @@ async function resetPassword(){
 }
 async function signOut(){
  if(cloudClient)await cloudClient.auth.signOut();currentUser=null;
- $('cloudStatus').innerHTML='<i class="live"></i>LOCAL MODE';refreshAccountUI();closeAccount();
+ for(const url of galleryObjectUrls.values())URL.revokeObjectURL(url);galleryObjectUrls.clear();
+ $('cloudStatus').innerHTML='<i class="live"></i>LOCAL MODE';refreshAccountUI();closeAccount();renderGallery();
 }
 async function loadCloudData(){
  $('cloudStatus').innerHTML='<i class="live"></i>SYNCING…';
@@ -449,7 +589,7 @@ async function loadCloudData(){
  if(row&&row.payload){
    // Keep a recovery copy before adopting the cloud copy on this browser.
    const localCopy=localStorage.getItem(KEY);if(localCopy)localStorage.setItem(KEY+'_precloud_backup',localCopy);
-   data=row.payload;data.journal=Array.isArray(data.journal)?data.journal:[];localStorage.setItem(KEY,JSON.stringify(data));
+   data=row.payload;data.journal=Array.isArray(data.journal)?data.journal:[];data.gallery=Array.isArray(data.gallery)?data.gallery:[];localStorage.setItem(KEY,JSON.stringify(data));
  } else {
    // First sign-in: migrate any existing browser-only entries to the new account.
    const {error:saveError}=await cloudClient.from('three_user_data').upsert({user_id:currentUser.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
