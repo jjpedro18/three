@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THREE / The 3-Year Reset</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080b12;--panel:#101622;--panel2:#141d2b;--line:#253044;--muted:#8290a6;--text:#edf3fb;--mint:#78f0c1;--blue:#77b7ff;--violet:#b69aff;--amber:#ffc978;--red:#ff8190}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b2b45 0,transparent 38%),radial-gradient(ellipse at 0% 50%,#13241f 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:28px 34px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}.brand{display:flex;gap:12px;align-items:center;font:600 14px 'Space Grotesk';letter-spacing:.18em}.mark{width:34px;height:34px;border:1px solid #456b69;border-radius:11px;display:grid;place-items:center;color:var(--mint);box-shadow:0 0 24px #78f0c122}.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font:11px 'DM Mono';letter-spacing:.1em}.live{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint);display:inline-block;margin-right:7px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;margin-bottom:22px}.hero-main,.hero-side,.panel,.metric{background:linear-gradient(145deg,#141d2bdf,#0e1420ed);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 55px #0003}.hero-main{padding:32px 34px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-95px;top:-145px;border:1px solid #78f0c12b;box-shadow:0 0 0 35px #78f0c109,0 0 0 75px #78f0c106;pointer-events:none}.eyebrow{font:11px 'DM Mono';letter-spacing:.18em;color:var(--mint);text-transform:uppercase}.hero h1{font:600 clamp(34px,5vw,62px)/1.02 'Space Grotesk';letter-spacing:-.055em;margin:18px 0 14px;max-width:720px}.hero h1 span{color:var(--mint)}.sub{color:#a6b2c4;max-width:570px;line-height:1.65;font-size:14px}.progress-wrap{margin-top:32px;max-width:650px}.progress-meta{display:flex;justify-content:space-between;font:11px 'DM Mono';color:var(--muted);margin-bottom:10px}.track{height:7px;background:#253044;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),#a4ffe0);border-radius:9px;box-shadow:0 0 18px #78f0c166;transition:width .5s}.hero-side{padding:26px;display:flex;flex-direction:column;justify-content:space-between}.side-label{color:var(--muted);font:10px 'DM Mono';letter-spacing:.16em}.countdown{font:600 48px 'Space Grotesk';letter-spacing:-.06em;margin:12px 0 3px}.countdown small{font:12px 'DM Mono';color:var(--muted);letter-spacing:0}.date-line{font:12px 'DM Mono';color:var(--mint)}.side-bottom{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.side-bottom strong{display:block;color:var(--text);font:600 20px 'Space Grotesk';margin-top:5px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}.nav button,.ghost{background:#111927;border:1px solid var(--line);border-radius:11px;color:#aab6c8;padding:11px 16px;font-size:12px;transition:.2s}.nav button.active,.nav button:hover{border-color:#5a9f8a;background:#17302d;color:var(--mint)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.section-head h2{font:600 22px 'Space Grotesk';margin:0;letter-spacing:-.03em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.date-chip{font:11px 'DM Mono';color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{padding:18px 19px;min-height:126px}.metric-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.metric-value{font:600 29px 'Space Grotesk';margin:13px 0 2px;letter-spacing:-.04em}.metric-note{font-size:10px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px}.mint{color:var(--mint)}.blue{color:var(--blue)}.violet{color:var(--violet)}.amber{color:var(--amber)}
+.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.panel{padding:22px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-title h3{font:600 15px 'Space Grotesk';margin:0}.panel-title span{font:10px 'DM Mono';color:var(--muted)}.chart{width:100%;height:190px;display:block}.chart text{fill:#7f8da3;font:10px 'DM Mono'}.chart .gridline{stroke:#283449;stroke-width:1}.chart .line{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:url(#area)}.empty{height:170px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font:10px 'DM Mono';letter-spacing:.1em;color:#9aa8bb;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;background:#0b111c;border:1px solid #2a374c;border-radius:10px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#69c6a5;box-shadow:0 0 0 3px #78f0c114}.field textarea{min-height:76px;resize:vertical}.range-row{display:flex;align-items:center;gap:12px}.range-row input{padding:0;accent-color:var(--mint)}.range-num{font:12px 'DM Mono';color:var(--mint);min-width:28px;text-align:right}.primary{background:var(--mint);color:#07120f;border:0;border-radius:10px;padding:12px 17px;font:700 12px 'DM Sans';}.primary:hover{filter:brightness(1.08)}.actions{display:flex;gap:9px;align-items:center;margin-top:16px;flex-wrap:wrap}.hint{font-size:11px;color:var(--muted);line-height:1.5}.smoke-counter{display:flex;align-items:center;gap:20px}.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--violet) 0deg,#293044 0deg);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:8px;background:#111927;border-radius:50%}.ring-inner{position:relative;text-align:center}.ring-inner strong{display:block;font:600 27px 'Space Grotesk'}.ring-inner small{font:9px 'DM Mono';color:var(--muted)}.smoke-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}.smoke-stats strong{display:block;font:600 22px 'Space Grotesk';margin-top:4px}.smoke-stats span{font-size:10px;color:var(--muted)}.moodscale{display:flex;gap:7px}.moodscale button{flex:1;padding:10px 0;border-radius:9px;border:1px solid var(--line);background:#0b111c;color:#aab6c8}.moodscale button.selected{border-color:var(--mint);color:var(--mint);background:#16302a}.history{display:flex;flex-direction:column;gap:9px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #202b3d;font-size:12px}.history-item:last-child{border:0}.history-item span{color:var(--muted)}.tag{font:10px 'DM Mono';color:var(--mint);background:#17302b;padding:5px 8px;border-radius:7px}
+.hidden{display:none!important}.footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#66758b;font:10px 'DM Mono';line-height:1.6}.toast{position:fixed;bottom:22px;right:22px;background:#17352e;border:1px solid #3b816d;color:var(--mint);padding:12px 16px;border-radius:11px;font-size:12px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:560px){.shell{padding:18px 14px 40px}.top{margin-bottom:22px}.topright{font-size:9px}.hero-main{padding:24px 20px}.hero-side{padding:21px}.grid{gap:9px}.metric{padding:14px;min-height:115px}.metric-value{font-size:24px}.panel{padding:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;gap:10px;flex-direction:column}.footer{flex-direction:column}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brand"><div class="mark">3/</div> THREE <span style="color:#64748b;font-weight:400">— THE LONG GAME</span></div><div class="topright"><span id="cloudStatus"><i class="live"></i>LOCAL MODE</span><button class="ghost" style="padding:7px 10px" onclick="openAccount()">ACCOUNT</button><span id="todayTop"></span></div></header>
+<section class="hero"><div class="hero-main"><div class="eyebrow">01 / 2027 — 12 / 2029 · THREE YEARS, ONE DIRECTION</div><h1>Build a life that<br><span>feels better.</span></h1><p class="sub">A private space to measure the things that matter: a healthier body, freedom from smoking, and a mind that feels more at peace. Progress over perfection. One day at a time.</p><div class="progress-wrap"><div class="progress-meta"><span>YOUR 3-YEAR JOURNEY</span><span id="progressText">0.0% COMPLETE</span></div><div class="track"><div class="fill" id="journeyFill"></div></div></div></div>
+<div class="hero-side"><div><div class="side-label">TIME LEFT IN YOUR CHALLENGE</div><div class="countdown" id="daysLeft">1,096 <small>days</small></div><div class="date-line">01 JAN 2027 → 31 DEC 2029</div></div><div class="side-bottom"><div>START DATE<strong>01.01.27</strong></div><div>DAILY CHECK-INS<strong id="checkinCount">0</strong></div></div></div></section>
+<nav class="nav"><button class="active" data-tab="overview">◈ Overview</button><button data-tab="health">✳ Physical health</button><button data-tab="smoking">◇ Smoke-free</button><button data-tab="mind">☼ Mental wellbeing</button><button data-tab="insights">↗ Statistics</button></nav>
+<section id="overview">
+<div class="section-head"><div><h2>Your dashboard</h2><p>A snapshot of how things are moving.</p></div><div class="date-chip" id="dateChip"></div></div>
+<div class="grid">
+<div class="metric"><div class="metric-top">LATEST WEIGHT <span class="mint">● BODY</span></div><div class="metric-value" id="ovWeight">— <small style="font-size:13px;color:#8290a6">kg</small></div><div class="metric-note" id="weightNote">Add your first check-in</div></div>
+<div class="metric"><div class="metric-top">ENERGY LEVEL <span class="blue">● BODY</span></div><div class="metric-value" id="ovEnergy">—<small style="font-size:13px;color:#8290a6"> / 10</small></div><div class="metric-note">Your latest daily rating</div></div>
+<div class="metric"><div class="metric-top">SMOKE-FREE STREAK <span class="violet">● HABIT</span></div><div class="metric-value" id="ovStreak">— <small style="font-size:13px;color:#8290a6">days</small></div><div class="metric-note" id="streakNote">Set your quit date</div></div>
+<div class="metric"><div class="metric-top">HAPPINESS <span class="amber">● MIND</span></div><div class="metric-value" id="ovMood">—<small style="font-size:13px;color:#8290a6"> / 10</small></div><div class="metric-note">Your latest mood rating</div></div>
+</div>
+<div class="columns"><div class="panel"><div class="panel-title"><h3>Weight trajectory</h3><span>KG / LOGGED ENTRIES</span></div><div id="weightChart"></div></div><div class="panel"><div class="panel-title"><h3>Small wins, counted</h3><span>ALL TIME</span></div><div class="history" id="winsList"><div class="empty">Your milestones will appear here as you log progress.</div></div></div></div>
+</section>
+<section id="health" class="hidden">
+<div class="section-head"><div><h2>Physical health</h2><p>Notice patterns, not just numbers. Your body is more than a weight.</p></div><div class="date-chip">01 / BODY</div></div>
+<div class="panel"><div class="panel-title"><h3>Daily body check-in</h3><span>TAKES ABOUT 1 MINUTE</span></div><div class="formgrid">
+<div class="field"><label>Weight (kg)</label><input id="weight" type="number" step=".1" min="0" placeholder="e.g. 88.5"></div>
+<div class="field"><label>Water intake (litres)</label><input id="water" type="number" step=".1" min="0" max="10" placeholder="e.g. 2.0"></div>
+<div class="field"><label>Energy level <span id="energyVal">5</span>/10</label><div class="range-row"><input id="energy" type="range" min="1" max="10" value="5" oninput="energyVal.textContent=this.value"><span class="range-num" id="energyVal2">5</span></div></div>
+<div class="field"><label>Digestion</label><select id="digestion"><option value="">Choose how it felt</option><option>Very uncomfortable</option><option>Uncomfortable</option><option>Okay</option><option>Good</option><option>Great</option></select></div>
+<div class="field"><label>Movement / activity (minutes)</label><input id="activity" type="number" min="0" placeholder="e.g. 60"></div>
+<div class="field"><label>Sleep (hours)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="e.g. 7.5"></div>
+<div class="field full"><label>Body notes / what helped today?</label><textarea id="bodyNote" placeholder="A meal that worked, a walk, how you woke up…"></textarea></div>
+</div><div class="actions"><button class="primary" onclick="saveHealth()">Save body check-in ↗</button><span class="hint">Weight is optional. A missed day is not a failure.</span></div></div>
+<div class="columns"><div class="panel"><div class="panel-title"><h3>What your body is telling you</h3><span>LATEST LOG</span></div><div class="history" id="bodySummary"><div class="empty">Your body data will show here after your first check-in.</div></div></div><div class="panel"><div class="panel-title"><h3>Health trend</h3><span>ENERGY / 10</span></div><div id="energyChart"></div></div></div>
+</section>
+<section id="smoking" class="hidden">
+<div class="section-head"><div><h2>Smoke-free</h2><p>Not a streak to protect at all costs. A decision you get to make again.</p></div><div class="date-chip">02 / FREEDOM</div></div>
+<div class="columns" style="margin-top:0"><div class="panel"><div class="panel-title"><h3>Your smoke-free clock</h3><span>PERSONAL MILESTONE</span></div><div class="smoke-counter"><div class="ring" id="smokeRing"><div class="ring-inner"><strong id="smokeDays">—</strong><small>DAYS FREE</small></div></div><div class="smoke-stats"><div><span>QUIT DATE</span><strong id="quitDisplay">Not set</strong></div><div><span>SMOKE-FREE SINCE</span><strong id="quitHours">—</strong></div><div><span>CHECK-INS</span><strong id="smokeLogs">0</strong></div><div><span>CRAVINGS LOGGED</span><strong id="cravingCount">0</strong></div></div></div><div class="field" style="margin-top:20px;max-width:340px"><label>Your quit date</label><input type="date" id="quitDate" min="2020-01-01" max="2030-12-31"></div><div class="actions"><button class="primary" onclick="saveQuitDate()">Save quit date</button><span class="hint">You can set this when you're ready.</span></div></div>
+<div class="panel"><div class="panel-title"><h3>Why this matters</h3><span>YOUR REASONS</span></div><div class="field"><label>What do you want your smoke-free life to give you?</label><textarea id="reasons" placeholder="More energy, freedom, money, better breathing…"></textarea></div><div class="actions"><button class="ghost" onclick="saveReasons()">Save my reasons</button></div><p class="hint" style="margin-top:16px">Come back to this on difficult days. Your reasons don't have to be impressive. They just have to be yours.</p></div></div>
+<div class="panel" style="margin-top:14px"><div class="panel-title"><h3>Daily smoke-free reflection</h3><span>HONEST, NOT JUDGMENTAL</span></div><div class="formgrid">
+<div class="field"><label>How did you feel without a cigarette?</label><select id="smokeFeeling"><option value="">Choose one</option><option>Calm and in control</option><option>Good, but it took effort</option><option>Restless / irritated</option><option>Anxious or low</option><option>Mixed feelings</option></select></div>
+<div class="field"><label>How hard was today without smoking?</label><div class="range-row"><input id="craving" type="range" min="1" max="10" value="5" oninput="cravingVal.textContent=this.value"><span class="range-num" id="cravingVal">5/10</span></div><div class="hint">1 = easy · 10 = extremely difficult</div></div>
+<div class="field"><label>Strongest craving today?</label><select id="trigger"><option value="">Choose if relevant</option><option>Stress</option><option>After a meal</option><option>With coffee</option><option>Social situation</option><option>Boredom</option><option>Alcohol / going out</option><option>Other</option><option>No strong craving</option></select></div>
+<div class="field"><label>Did you smoke today?</label><select id="smoked"><option value="no">No</option><option value="yes">Yes</option><option value="slip">I had a slip / one cigarette</option></select></div>
+<div class="field full"><label>What helped you get through it?</label><textarea id="smokeNote" placeholder="A walk, calling someone, waiting it out, changing the situation…"></textarea></div>
+</div><div class="actions"><button class="primary" onclick="saveSmoking()">Save today's reflection ↗</button><span class="hint">If you slip, log it honestly. It doesn't erase the progress you've made.</span></div></div>
+<div class="panel" style="margin-top:14px"><div class="panel-title"><h3>Recent reflections</h3><span>YOUR JOURNEY</span></div><div class="history" id="smokeHistory"><div class="empty">Your reflections will appear here.</div></div></div>
+</section>
+<section id="mind" class="hidden">
+<div class="section-head"><div><h2>Mental wellbeing</h2><p>Track what lifts you up, what drains you, and what you want more of.</p></div><div class="date-chip">03 / MIND</div></div>
+<div class="panel"><div class="panel-title"><h3>Daily mind check-in</h3><span>NO RIGHT ANSWER</span></div>
+<div class="field"><label>How happy / content did you feel today? <span id="moodVal">5</span>/10</label><div class="range-row"><input id="mood" type="range" min="1" max="10" value="5" oninput="moodVal.textContent=this.value"><span class="range-num" id="moodVal2">5</span></div></div>
+<div class="field" style="margin-top:18px"><label>What made you happier today?</label><textarea id="happyWhy" placeholder="People, a moment, a personal win, feeling proud…"></textarea></div>
+<div class="field" style="margin-top:14px"><label>What weighed on you today?</label><textarea id="hardWhy" placeholder="No need to fix it here. Just name it."></textarea></div>
+<div class="field" style="margin-top:14px"><label>What are you grateful for?</label><textarea id="gratitude" placeholder="One small thing is enough."></textarea></div>
+<div class="field" style="margin-top:14px"><label>Did you do something just for yourself?</label><select id="selfCare"><option value="">Choose one</option><option>Yes, and it felt good</option><option>Yes, but I need more</option><option>Not today</option></select></div>
+<div class="actions"><button class="primary" onclick="saveMind()">Save mind check-in ↗</button><span class="hint">Your notes are private to this browser on this device.</span></div></div>
+<div class="columns"><div class="panel"><div class="panel-title"><h3>Happiness over time</h3><span>MOOD / 10</span></div><div id="moodChart"></div></div><div class="panel"><div class="panel-title"><h3>Recent reflections</h3><span>YOUR WORDS</span></div><div class="history" id="mindHistory"><div class="empty">Your reflections will appear here.</div></div></div></div>
+</section>
+<section id="insights" class="hidden">
+<div class="section-head"><div><h2>Your statistics</h2><p>Patterns are more useful than perfect days. These numbers update as you log.</p></div><div class="date-chip">LIVE FROM YOUR CHECK-INS</div></div>
+<div class="grid">
+<div class="metric"><div class="metric-top">DAYS TRACKED <span class="mint">● TOTAL</span></div><div class="metric-value" id="statDays">0</div><div class="metric-note">Days with at least one entry</div></div>
+<div class="metric"><div class="metric-top">AVERAGE ENERGY <span class="blue">● BODY</span></div><div class="metric-value" id="statEnergy">—</div><div class="metric-note">Out of 10</div></div>
+<div class="metric"><div class="metric-top">AVERAGE HAPPINESS <span class="amber">● MIND</span></div><div class="metric-value" id="statMood">—</div><div class="metric-note">Out of 10</div></div>
+<div class="metric"><div class="metric-top">WATER AVERAGE <span class="blue">● BODY</span></div><div class="metric-value" id="statWater">—</div><div class="metric-note">Litres per logged day</div></div>
+</div>
+<div class="columns"><div class="panel"><div class="panel-title"><h3>Your averages</h3><span>OUT OF 10</span></div><div id="statsBars"></div></div><div class="panel"><div class="panel-title"><h3>Data & privacy</h3><span>YOUR CONTROL</span></div><p class="hint">Your entries are stored locally in this browser using this device's storage. They are not sent to a server. Clearing browser data or switching devices may remove them.</p><div class="actions"><button class="ghost" onclick="exportData()">Export my data (.json)</button><button class="ghost" onclick="exportCSV()">Export check-ins (.csv)</button><button class="ghost" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div><p class="hint" style="margin-top:15px">This is a self-reflection tool, not a medical or mental-health assessment. If you feel persistently low or withdrawal feels unmanageable, consider reaching out to a healthcare professional or a stop-smoking support service.</p><div class="actions"><button class="ghost" style="color:#ff9aa5" onclick="resetData()">Reset all local data</button></div></div></div>
+</section>
+<footer class="footer"><span>THREE / THE LONG GAME<br>01 JAN 2027 — 31 DEC 2029</span><span>SHOW UP · NOTICE · ADJUST<br>MADE FOR THE LONG GAME.</span></footer>
+</div>
+<div id="accountOverlay" style="display:none;position:fixed;inset:0;z-index:1000;background:#050810ed;backdrop-filter:blur(14px);padding:20px;overflow:auto">
+ <div style="max-width:490px;margin:5vh auto;background:#111927;border:1px solid #2b3a50;border-radius:20px;padding:26px;box-shadow:0 25px 90px #0009">
+  <div class="eyebrow">THREE / PRIVATE CLOUD</div>
+  <h2 style="font:600 27px 'Space Grotesk';margin:12px 0 7px">Your personal account</h2>
+  <p class="hint" style="margin-bottom:20px">Your private THREE cloud is already connected. Create your account or sign in to sync your journey across devices.</p>
+  <div id="cloudConfig" class="hidden">
+   <div class="field"><label>Supabase project URL</label><input id="sbUrl" placeholder="https://your-project.supabase.co" autocomplete="url"></div>
+   <div class="field" style="margin-top:12px"><label>Supabase publishable / anon key</label><textarea id="sbKey" rows="3" placeholder="Paste your publishable (anon) key here" style="min-height:75px"></textarea></div>
+   <p class="hint" style="margin:10px 0">Use the publishable key (or legacy anon key), never the service_role / secret key. The key is designed for browser use when Row Level Security is enabled.</p>
+   <div class="actions"><button class="primary" onclick="connectSupabase()">Connect project</button><button class="ghost" onclick="closeAccount()">Cancel</button></div>
+  </div>
+  <div id="authArea" class="hidden">
+   <div class="field"><label>Email address</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+   <div class="field" style="margin-top:12px"><label>Password</label><input id="authPassword" type="password" placeholder="At least 8 characters" autocomplete="current-password"></div>
+   <div class="actions" style="margin-top:18px"><button class="primary" onclick="signIn()">Sign in</button><button class="ghost" onclick="signUp()">Create account</button></div>
+   <div class="actions"><button class="ghost" onclick="resetPassword()">Send password reset email</button></div>
+   <p class="hint" id="authMessage" style="margin-top:12px"></p>
+  </div>
+  <div id="signedArea" class="hidden">
+   <p class="hint" id="signedEmail"></p>
+   <p class="hint">Your check-ins are connected to your private cloud account. Changes are saved automatically.</p>
+   <div class="actions"><button class="ghost" onclick="syncNow()">Sync now</button><button class="ghost" onclick="signOut()">Sign out</button><button class="ghost" onclick="closeAccount()">Close</button></div>
+  </div>
+  <p class="hint" style="border-top:1px solid #283449;padding-top:14px;margin-top:18px">Your records are stored in your Supabase project. THREE never receives your password. Keep a periodic export as an extra safety copy.</p>
+ </div>
+</div>
+
+<div class="toast" id="toast">Saved.</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script>
+const START='2027-01-01', END='2029-12-31', KEY='threeYearReset_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"health":[],"smoking":[],"mind":[],"quitDate":"","reasons":""}');
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+async function persist(){localStorage.setItem(KEY,JSON.stringify(data));render();if(cloudClient && currentUser){$('cloudStatus').innerHTML='<i class="live"></i>SAVING…';let {error}=await cloudClient.from('three_user_data').upsert({user_id:currentUser.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){$('cloudStatus').textContent='SYNC ERROR';toast('Saved locally; cloud sync failed. Check connection.');console.error(error)}else{$('cloudStatus').innerHTML='<i class="live"></i>CLOUD SYNCED';toast('Saved and synced to your cloud.')}}else{toast('Saved on this device. Sign in to enable cloud sync.')}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function avg(arr,key){let a=arr.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>0);return a.length?a.reduce((s,n)=>s+n,0)/a.length:null}
+function latest(arr){return [...arr].sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function dateFmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'}):'—'}
+function entriesCount(){return new Set([...data.health,...data.smoking,...data.mind].map(x=>x.date)).size}
+function streak(){if(!data.quitDate)return null;let q=new Date(data.quitDate+'T00:00:00'),n=new Date();if(q>n)return 0;return Math.floor((new Date(n.toDateString())-q)/86400000)}
+function saveHealth(){let o={date:today()};['weight','water','energy','digestion','activity','sleep','bodyNote'].forEach(k=>o[k]=$(k).value);if(!o.weight&&!o.water&&!o.digestion&&!o.bodyNote&&!o.activity&&!o.sleep){toast('Add at least one detail first.');return}data.health=data.health.filter(x=>x.date!==o.date);data.health.push(o);persist()}
+function saveQuitDate(){data.quitDate=$('quitDate').value;persist()}
+function saveReasons(){data.reasons=$('reasons').value;persist()}
+function saveSmoking(){let o={date:today()};['smokeFeeling','craving','trigger','smoked','smokeNote'].forEach(k=>o[k]=$(k).value);data.smoking=data.smoking.filter(x=>x.date!==o.date);data.smoking.push(o);persist()}
+function saveMind(){let o={date:today()};['mood','happyWhy','hardWhy','gratitude','selfCare'].forEach(k=>o[k]=$(k).value);data.mind=data.mind.filter(x=>x.date!==o.date);data.mind.push(o);persist()}
+function list(el,arr,fn){$(el).innerHTML=arr.length?arr.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(fn).join(''):'<div class="empty">Nothing logged yet. Your first entry will show here.</div>'}
+function item(date,title,detail){return `<div class="history-item"><div><strong>${title||'Check-in'}</strong><br><span>${dateFmt(date)} · ${detail||'Logged'}</span></div><span class="tag">SAVED</span></div>`}
+function chart(el,arr,key,colorLabel){let pts=arr.filter(x=>x[key]!==''&&x[key]!=null&&Number.isFinite(Number(x[key]))).sort((a,b)=>a.date.localeCompare(b.date)).slice(-12);if(pts.length<2){$(el).innerHTML='<div class="empty">Log at least two entries to see your trend chart.</div>';return}let vals=pts.map(x=>Number(x[key])),min=Math.min(...vals),max=Math.max(...vals);if(max===min){max+=1;min=Math.max(0,min-1)}let w=600,h=180,left=38,right=12,top=14,bottom=28;let xy=vals.map((v,i)=>[left+i*(w-left-right)/(vals.length-1),top+(max-v)*(h-top-bottom)/(max-min)]);let line=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),area=line+` L${xy[xy.length-1][0]} ${h-bottom} L${xy[0][0]} ${h-bottom} Z`;$(''+el).innerHTML=`<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#78f0c1" stop-opacity=".25"/><stop offset="1" stop-color="#78f0c1" stop-opacity="0"/></linearGradient></defs><line class="gridline" x1="${left}" y1="${top}" x2="${w-right}" y2="${top}"/><line class="gridline" x1="${left}" y1="${(top+h-bottom)/2}" x2="${w-right}" y2="${(top+h-bottom)/2}"/><line class="gridline" x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}"/><path class="area" d="${area}"/><path class="line" d="${line}"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#78f0c1"/>`).join('')}<text x="${left}" y="${h-5}">${dateFmt(pts[0].date)}</text><text x="${w-right}" y="${h-5}" text-anchor="end">${dateFmt(pts[pts.length-1].date)}</text><text x="3" y="${top+4}">${max.toFixed(1)}</text><text x="3" y="${h-bottom}">${min.toFixed(1)}</text></svg>`}
+function render(){let now=new Date(),start=new Date(START+'T00:00:00'),end=new Date(END+'T23:59:59'),clamped=Math.max(0,Math.min(1,(now-start)/(end-start)));$('todayTop').textContent=now.toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();$('dateChip').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();$('journeyFill').style.width=(clamped*100)+'%';$('progressText').textContent=(clamped*100).toFixed(1)+'% COMPLETE';$('daysLeft').innerHTML=`${Math.max(0,Math.ceil((end-now)/86400000)).toLocaleString()} <small>days</small>`;$('checkinCount').textContent=entriesCount();
+let h=latest(data.health),m=latest(data.mind),s=streak();$('ovWeight').innerHTML=h?.weight?`${h.weight} <small style="font-size:13px;color:#8290a6">kg</small>`:'—';$('weightNote').textContent=h?.date?'Last logged '+dateFmt(h.date):'Add your first check-in';$('ovEnergy').innerHTML=h?.energy?`${h.energy}<small style="font-size:13px;color:#8290a6"> / 10</small>`:'—';$('ovStreak').innerHTML=s===null?'—':`${s}<small style="font-size:13px;color:#8290a6"> days</small>`;$('streakNote').textContent=data.quitDate?'Since '+dateFmt(data.quitDate):'Set your quit date';$('ovMood').innerHTML=m?.mood?`${m.mood}<small style="font-size:13px;color:#8290a6"> / 10</small>`:'—';
+chart('weightChart',data.health,'weight');chart('energyChart',data.health,'energy');chart('moodChart',data.mind,'mood');
+list('winsList',[...data.health.map(x=>({date:x.date,t:'Body check-in',d:x.weight?x.weight+' kg logged':'Health notes'})),...data.smoking.map(x=>({date:x.date,t:'Smoke-free reflection',d:x.smoked==='yes'?'Smoking logged':'Reflection saved'})),...data.mind.map(x=>({date:x.date,t:'Mind check-in',d:x.mood?x.mood+'/10 happiness':'Reflection saved'}))].sort((a,b)=>b.date.localeCompare(a.date)),x=>item(x.date,x.t,x.d));
+list('bodySummary',data.health,x=>item(x.date,x.weight?x.weight+' kg':(x.digestion||'Body check-in'),`Energy ${x.energy||'—'}/10 · Water ${x.water||'—'} L`));
+list('smokeHistory',data.smoking,x=>item(x.date,x.smokeFeeling||'Daily reflection',`Difficulty ${x.craving||'—'}/10 · ${x.smoked==='no'?'No smoking':x.smoked==='slip'?'Slip logged':'Smoking logged'}`));
+list('mindHistory',data.mind,x=>item(x.date,`Happiness ${x.mood||'—'}/10`,x.happyWhy||x.gratitude||'Reflection saved'));
+$('smokeDays').textContent=s===null?'—':s;$('quitDisplay').textContent=dateFmt(data.quitDate);$('quitHours').textContent=s===null?'—':(s*24)+' h';$('smokeLogs').textContent=data.smoking.length;$('cravingCount').textContent=data.smoking.filter(x=>Number(x.craving)>=7).length;$('smokeRing').style.background=`conic-gradient(var(--violet) ${Math.min(360,(s||0)/90*360)}deg,#293044 0deg)`;$('quitDate').value=data.quitDate||'';$('reasons').value=data.reasons||'';
+let days=entriesCount(),ae=avg(data.health,'energy'),am=avg(data.mind,'mood'),aw=avg(data.health,'water');$('statDays').textContent=days;$('statEnergy').textContent=ae?ae.toFixed(1):'—';$('statMood').textContent=am?am.toFixed(1):'—';$('statWater').textContent=aw?aw.toFixed(1)+' L':'—';let bars=[['Energy',ae],['Happiness',am],['Water',aw?Math.min(10,aw/3*10):null]];$('statsBars').innerHTML=bars.map(([n,v])=>`<div style="margin:15px 0"><div class="progress-meta"><span>${n.toUpperCase()}</span><span>${v?v.toFixed(1)+'/10':'—'}</span></div><div class="track"><div class="fill" style="width:${v?Math.min(100,v/10*100):0}%"></div></div></div>`).join('');
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section[id]').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})}));
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportData(){download('three-year-reset-backup.json',JSON.stringify(data,null,2),'application/json')}
+function exportCSV(){let rows=[['type','date','weight_kg','water_l','energy','digestion','activity_min','sleep_h','smoke_feeling','craving_1_10','trigger','smoked','mood_1_10','happy_why','hard_why','gratitude']];for(let x of data.health)rows.push(['health',x.date,x.weight,x.water,x.energy,x.digestion,x.activity,x.sleep,'','','','','','','','']);for(let x of data.smoking)rows.push(['smoking',x.date,'','','','','','',x.smokeFeeling,x.craving,x.trigger,x.smoked,'','','','']);for(let x of data.mind)rows.push(['mind',x.date,'','','','','','','','','','',x.mood,x.happyWhy,x.hardWhy,x.gratitude]);download('three-year-reset-checkins.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.health||!x.smoking||!x.mind)throw Error();data=x;persist();toast('Backup imported.')}catch{toast('That backup file could not be read.')}};r.readAsText(f)}
+function resetData(){if(confirm('Permanently erase all THREE check-ins and settings stored in this browser? Export a backup first if you may want them later.')){data={health:[],smoking:[],mind:[],quitDate:'',reasons:''};persist()}}
+$('energy').addEventListener('input',e=>{$('energyVal').textContent=e.target.value;$('energyVal2').textContent=e.target.value});$('mood').addEventListener('input',e=>{$('moodVal').textContent=e.target.value;$('moodVal2').textContent=e.target.value});$('craving').addEventListener('input',e=>$('cravingVal').textContent=e.target.value+'/10');
+
+let cloudClient=null,currentUser=null;
+const CONFIG_KEY='threeSupabaseConfig_v1';
+const THREE_SUPABASE_URL='https://oigpfsiohjrvcochjoxr.supabase.co';
+const THREE_SUPABASE_KEY='sb_publishable_CDRz5m4qInlvBkjhVJ8Vkw_AB6qfYVC';
+// The URL and publishable key are safe for browser use; database access is protected by RLS.
+if(!localStorage.getItem(CONFIG_KEY)){localStorage.setItem(CONFIG_KEY,JSON.stringify({url:THREE_SUPABASE_URL,key:THREE_SUPABASE_KEY}));}
+function openAccount(){ $('accountOverlay').style.display='block'; refreshAccountUI(); }
+function closeAccount(){ $('accountOverlay').style.display='none'; }
+function setAuthMessage(t){$('authMessage').textContent=t;}
+function refreshAccountUI(){
+ const cfg=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');
+ $('cloudConfig').classList.add('hidden');
+ $('authArea').classList.toggle('hidden',!cfg||!!currentUser);
+ $('signedArea').classList.toggle('hidden',!currentUser);
+ if(cfg){$('sbUrl').value=cfg.url||'';$('sbKey').value=cfg.key||''}
+ if(currentUser)$('signedEmail').textContent='Signed in as '+currentUser.email;
+}
+async function connectSupabase(){
+ const url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim();
+ if(!/^https:\/\/.+\.supabase\.co$/.test(url)||!key){toast('Enter a valid Supabase URL and publishable key.');return}
+ localStorage.setItem(CONFIG_KEY,JSON.stringify({url,key}));
+ cloudClient=window.supabase.createClient(url,key);
+ $('cloudConfig').classList.add('hidden');$('authArea').classList.remove('hidden');
+ setAuthMessage('Your THREE cloud is connected. Sign in or create your account.');
+}
+async function signUp(){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||password.length<8){setAuthMessage('Enter your email and a password of at least 8 characters.');return}
+ const {data:res,error}=await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:location.href}});
+ if(error){setAuthMessage(error.message);return}
+ if(res.session){currentUser=res.user;await loadCloudData();refreshAccountUI();closeAccount()}
+ else setAuthMessage('Account created. Check your inbox for the confirmation email. Once confirmed, return here and sign in.');
+}
+async function signIn(){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ const {data:res,error}=await cloudClient.auth.signInWithPassword({email,password});
+ if(error){setAuthMessage(error.message);return}
+ currentUser=res.user;await loadCloudData();refreshAccountUI();closeAccount();
+}
+async function resetPassword(){
+ const email=$('authEmail').value.trim();if(!email){setAuthMessage('Enter your email address first.');return}
+ const cfg=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');
+ const {error}=await cloudClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+ setAuthMessage(error?error.message:'Password reset email sent. Follow the link in your inbox.');
+}
+async function signOut(){
+ if(cloudClient)await cloudClient.auth.signOut();currentUser=null;
+ $('cloudStatus').innerHTML='<i class="live"></i>LOCAL MODE';refreshAccountUI();closeAccount();
+}
+async function loadCloudData(){
+ $('cloudStatus').innerHTML='<i class="live"></i>SYNCING…';
+ const {data:row,error}=await cloudClient.from('three_user_data').select('payload').eq('user_id',currentUser.id).maybeSingle();
+ if(error){$('cloudStatus').textContent='SYNC ERROR';toast('Could not load cloud data. Check your database setup.');console.error(error);return}
+ if(row&&row.payload){
+   // Keep a recovery copy before adopting the cloud copy on this browser.
+   const localCopy=localStorage.getItem(KEY);if(localCopy)localStorage.setItem(KEY+'_precloud_backup',localCopy);
+   data=row.payload;localStorage.setItem(KEY,JSON.stringify(data));
+ } else {
+   // First sign-in: migrate any existing browser-only entries to the new account.
+   const {error:saveError}=await cloudClient.from('three_user_data').upsert({user_id:currentUser.id,payload:data,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(saveError){$('cloudStatus').textContent='SYNC ERROR';toast('Your local data is safe, but the first cloud save failed. '+saveError.message);console.error(saveError);return}
+ }
+ render();$('cloudStatus').innerHTML='<i class="live"></i>CLOUD SYNCED';
+}
+async function syncNow(){if(!cloudClient||!currentUser){toast('Sign in first.');return}await persist()}
+async function initCloud(){
+ const cfg=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');
+ if(!cfg){render();return}
+ try{
+   if(!window.supabase?.createClient)throw new Error('The Supabase library could not load. Check your internet connection and reload.');
+   cloudClient=window.supabase.createClient(cfg.url,cfg.key);
+   const {data:res}=await cloudClient.auth.getSession();
+   if(res.session){currentUser=res.session.user;await loadCloudData();refreshAccountUI()}
+   else{$('cloudStatus').innerHTML='<i class="live"></i>LOGIN REQUIRED';refreshAccountUI();openAccount()}
+ }catch(e){console.error(e);$('cloudStatus').textContent='CONNECTION ERROR';toast(e.message||'Could not connect to your THREE cloud.');render()}
+}
+render();initCloud();
+
+</script></body></html>
