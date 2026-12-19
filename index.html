@@ -164,7 +164,6 @@ function renderDifficultyGrid(){
    const tip=date+' · '+state+(details?' · '+details:'');
    html+='<div class="difficulty-cell '+cls+'" style="grid-column:'+(displayCol+1)+';grid-row:'+(row+1)+'" title="'+escapeTitle(tip)+'" aria-label="'+escapeTitle(tip)+'"></div>';
   }
-  }
   html+='</div></div></div>';
  }
  host.innerHTML=html;
