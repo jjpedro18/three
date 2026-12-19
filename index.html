@@ -286,7 +286,7 @@ body{
 
 <div id="transformationGallery" style="margin-top:30px">
  <div class="section-head"><div><h2>The Transformation Gallery</h2><p>Three angles. One journey. A new chapter every month.</p></div><div class="date-chip">MONTHLY PHOTO JOURNAL</div></div>
- <p class="gallery-intro">Create a monthly photo set with a dressed full-body photo, a body photo and a face portrait. Photos are stored in your private cloud space and are only loaded after you sign in. Choose a consistent place, lighting and distance to make changes easier to notice over time.</p>
+ <p class="gallery-intro">Create a monthly photo set with a dressed full-body photo, a body photo and a face portrait. Photos are stored in your private cloud space and are only loaded after you sign in. Choose a consistent place, lighting and distance to make changes easier to notice over time. Photo files are separate from your regular JSON check-in backup.</p>
  <div class="panel" id="galleryUploadControls">
   <div class="panel-title"><h3>Add a monthly photo set</h3><span>PRIVATE UPLOAD</span></div>
   <div class="formgrid" style="margin-bottom:14px"><div class="field"><label for="galleryDate">Photo date</label><input id="galleryDate" type="date"></div><div class="field"><label>Storage note</label><div class="hint">Photos are resized to JPEG before upload. Maximum 8 MB per image after processing.</div></div></div>
@@ -456,6 +456,7 @@ function galleryPhotoCard(record,kind,compare=false){
 }
 async function renderGallery(){
  const host=$('galleryHistory');if(!host)return;
+ if($('galleryDate')&&!$('galleryDate').value)$('galleryDate').value=today();
  $('galleryUploadControls').style.display=currentUser?'block':'none';
  $('gallerySignIn').style.display=currentUser?'none':'block';
  if(!currentUser||!cloudClient){host.innerHTML='<div class="empty">Sign in to view your private photo history.</div>';$('galleryCount').textContent='PRIVATE';$('galleryCompareResult').innerHTML='<div class="empty" style="grid-column:1/-1">Sign in and add photo sets to compare them here.</div>';return}
